@@ -1,0 +1,28 @@
+# Android build artifacts
+build/
+*.apk
+*.aar
+
+# Gradle
+.gradle/
+local.properties
+
+# IDE - Android Studio / IntelliJ
+.idea/
+*.iml
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Android Studio specific
+captures/
+.externalNativeBuild
+.cxx/
+
+# Signing files (Never upload these to GitHub)
+*.jks
+*.keystore
+
+# Logs
+*.log

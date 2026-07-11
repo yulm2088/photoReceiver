@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.photoReceiver" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
