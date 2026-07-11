@@ -24,6 +24,10 @@
 *   Smartphone with the [LocalSend](https://localsend.org/) app installed.
 *   Both devices must be on the same local network (Wi-Fi or Ethernet).
 
+### Download APK 
+
+https://github.com/yulm2088/photoReceiver/releases
+
 ### Installation
 
 1.  Build the APK using Android Studio or Gradle:
