@@ -1,29 +1,29 @@
 # Release Notes - photoReceiver v1.0.0
 
-Android TV (STB) を LocalSend レシーバーにするアプリ `photoReceiver` の初版リリースです。
+The initial release of `photoReceiver`, an Android application that transforms your Android TV (STB) into a dedicated LocalSend receiver.
 
-## 主な機能
-- **LocalSend プロトコル完全対応**: 最新の v2 プロトコルに加え、一部のデバイスで使用される v1 プロトコルにも対応しています。
-- **ゼロクリック受信（自動保存）**: スマートフォンから送信された写真を、TV側での操作なしで自動的に保存します。
-- **USBメモリへの自動書き込み**: 
-    - USBメモリが接続されている場合：`/LocalSendReceived/` フォルダに保存。
-    - USBメモリがない場合：内部ストレージの `/Pictures/LocalSendReceived/` に保存。
-- **マルチキャスト発見サポート**: UDPマルチキャストおよび mDNS (JmDNS) により、ネットワーク上のスマートフォンから素早く発見されます。
-- **バックグラウンド動作**: フォアグラウンドサービスとして動作し、他のアプリを使用している間も写真の待ち受けが可能です。
+## Key Features
+- **Full LocalSend Protocol Support**: Compatible with the latest v2 protocol and the legacy v1 protocol used by various devices.
+- **Zero-Click Receiving (Auto-Save)**: Automatically accepts and saves incoming photos from smartphones without requiring manual intervention on the TV.
+- **Automatic USB Storage Routing**:
+    - **USB drive connected**: Saves to `/photoReceiver/` on the USB stick.
+    - **No USB drive detected**: Falls back to `/Pictures/photoReceiver/` on internal storage.
+- **Enhanced Multicast Discovery**: Utilizes UDP multicast and mDNS (via JmDNS) to ensure your smartphone finds the STB quickly on the local network.
+- **Reliable Background Operation**: Runs as a foreground service to keep waiting for photos even while you are using other apps on your TV.
 
-## インストールと使用方法
-1. `app-debug.apk` または `app-release.apk` を Android TV / STB にインストールします。
-2. アプリを起動し、ストレージアクセス権限（全ファイルへのアクセス）を許可してください。
-3. **重要（送信側設定）**: スマートフォンの LocalSend アプリの設定で **「暗号化 (HTTPS)」をオフ** にしてください。
-4. スマートフォンで写真を選択し、送信先として `photoReceiver-STB` を選択します。
+## Installation and Setup
+1. Install the `app-debug.apk` or `app-release.apk` on your Android TV / STB.
+2. Launch the app and grant the necessary storage permissions (All Files Access).
+3. **IMPORTANT (Sender Settings)**: In the LocalSend app on your smartphone, ensure **"Encryption (HTTPS)" is turned OFF** in the settings.
+4. Select photos on your phone and choose `photoReceiver` as the destination.
 
-## 注意事項
-- 本アプリは「受信専用」です。STBからスマートフォンへの送信機能はありません。
-- 同じローカルネットワーク（Wi-Fi/LAN）に接続されている必要があります。
-- Android 11以降のデバイスでは、USBメモリへの書き込みのために「全ファイルへのアクセス許可」の設定画面が開きますので、本アプリを許可してください。
+## Important Notes
+- **Receiver Only**: This app is designed solely for receiving files. It does not support sending files from the STB to other devices.
+- **Local Network**: Both the sender (phone) and receiver (STB) must be connected to the same local network (Wi-Fi or Ethernet).
+- **Android 11+ Devices**: You must enable "All Files Access" for this app in the system settings to allow writing to external USB storage.
 
 ---
-## 技術スタック
+## Technical Stack
 - Kotlin / Jetpack Compose (TV Material 3)
 - Ktor Server (CIO)
 - JmDNS (mDNS Discovery)

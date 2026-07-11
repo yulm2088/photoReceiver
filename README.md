@@ -7,8 +7,8 @@
 *   **LocalSend Protocol Support**: Compatible with both v1 and v2 protocols.
 *   **Automatic Discovery**: Support for UDP multicast and mDNS (Multicast DNS) so your phone can easily find the STB.
 *   **Auto-Save**: Automatically saves incoming photos to:
-    1.  Connected USB Drive (under `LocalSendReceived/`)
-    2.  Internal Storage (`Pictures/LocalSendReceived/`) if no USB drive is detected.
+    1.  Connected USB Drive (under `photoReceiver/`)
+    2.  Internal Storage (`Pictures/photoReceiver/`) if no USB drive is detected.
 *   **Receive Only**: Designed as a dedicated receiver; no transmission features for simplicity and security.
 *   **Background Service**: Runs as a foreground service to ensure it stays active even when the app is in the background.
 
@@ -38,7 +38,7 @@
 1.  Open `photoReceiver` on your TV. It will display the device's IP address.
 2.  Open **LocalSend** on your smartphone.
 3.  **Important**: In LocalSend settings on your phone, ensure **Encryption (HTTPS)** is turned **OFF** (this app currently uses HTTP for local transfer).
-4.  Select photos on your phone and choose "photoReceiver-STB" as the destination.
+4.  Select photos on your phone and choose "photoReceiver" as the destination.
 5.  Photos will be saved automatically without requiring manual acceptance on the TV.
 
 ## Development

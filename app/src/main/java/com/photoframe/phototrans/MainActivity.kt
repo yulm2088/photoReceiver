@@ -57,15 +57,15 @@ class MainActivity : ComponentActivity() {
 fun MainScreen() {
     val ipAddress = LocalSendService.getIPAddress()
     Column(modifier = Modifier.padding(16.dp)) {
-        Text(text = "LocalSend Receiver", style = androidx.tv.material3.MaterialTheme.typography.headlineMedium)
+        Text(text = "PhotoReceiver（work with LocalSend v1/v2)", style = androidx.tv.material3.MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = "Status: Waiting for photos...")
         Text(text = "IP Address: $ipAddress")
         Text(text = "Port: 53317")
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = "Photos will be automatically saved to:")
-        Text(text = "USB Storage / LocalSendReceived", color = androidx.compose.ui.graphics.Color.Gray)
+        Text(text = "USB Storage / photoReceiver", color = androidx.compose.ui.graphics.Color.Gray)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "(If no USB is found, they are saved to Internal Storage / Pictures / LocalSendReceived)")
+        Text(text = "(If no USB is found, they are saved to Internal Storage / Pictures / photoReceiver)")
     }
 }

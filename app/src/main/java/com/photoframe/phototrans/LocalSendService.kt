@@ -56,7 +56,7 @@ class LocalSendService : Service() {
     private val fileTokenMap = mutableMapOf<String, String>() // token -> fileId
     private val fileMetadataMap = mutableMapOf<String, FileDto>() // fileId -> metadata
 
-    private val alias = "photoReceiver-STB"
+    private val alias = "photoReceiver"
     private val fingerprint = UUID.randomUUID().toString()
 
     companion object {
@@ -99,7 +99,7 @@ class LocalSendService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
-                "LocalSend Receiver",
+                "photoReceiver",
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(NotificationManager::class.java)
@@ -107,7 +107,7 @@ class LocalSendService : Service() {
         }
 
         val notification: Notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("LocalSend Receiver Running")
+            .setContentTitle("photoReceiver Running")
             .setContentText("IP: ${getIPAddress()} - Waiting for photos...")
             .setSmallIcon(R.mipmap.ic_launcher)
             .build()
@@ -170,7 +170,7 @@ class LocalSendService : Service() {
 
                         val responseFiles = mutableMapOf<String, String>()
                         val usbDir = getUsbDirectory()
-                        val destinationDir = File(usbDir, "LocalSendReceived")
+                        val destinationDir = File(usbDir, "photoReceiver")
                         if (!destinationDir.exists()) destinationDir.mkdirs()
 
                         request.files?.forEach { (id, fileDto) ->
@@ -208,7 +208,7 @@ class LocalSendService : Service() {
                         }
                         
                         val usbDir = getUsbDirectory()
-                        val destinationDir = File(usbDir, "LocalSendReceived")
+                        val destinationDir = File(usbDir, "photoReceiver")
                         if (!destinationDir.exists()) destinationDir.mkdirs()
                         
                         sessionIdMap[sessionId] = destinationDir.absolutePath
